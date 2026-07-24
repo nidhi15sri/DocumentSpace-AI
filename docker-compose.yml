@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/workspace/storage
+      - ./backend/knowledge_base.db:/workspace/knowledge_base.db
+    environment:
+      - DATABASE_URL=sqlite:////workspace/knowledge_base.db
+      - VECTOR_DB_TYPE=qdrant
+      - QDRANT_URL=:memory:
+      - LLM_PROVIDER=mock
+      - EMBEDDING_PROVIDER=local
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  backend_storage:

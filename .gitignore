@@ -1,0 +1,51 @@
+# Environment files (credentials and local secrets)
+.env
+.env.local
+.env.*
+backend/.env
+
+# Local database and persistent vector storage
+*.db
+knowledge_base.db
+qdrant_db/
+
+# Local uploaded files storage
+storage/
+backend/storage/
+
+# Python caching and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.cache/
+venv/
+.venv/
+env/
+
+# Frontend builds and dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# System/IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Runtime application logs
+*.log
+app.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
