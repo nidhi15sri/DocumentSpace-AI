@@ -1,17 +1,17 @@
-# Enterprise AI Knowledge Management Platform
+# DocumentSpace AI - Knowledge Discovery & Management Platform
 
-An enterprise-grade, full-stack, modular Knowledge Retrieval and Document Lifecycle Platform featuring semantic search, RAG Question Answering, metadata parsing, automatic zero-shot categorizations, checksum duplication guards, and version-by-version side-by-side diff summaries.
+A generalized, full-stack, modular Document Management and Semantic Knowledge Discovery platform. Features semantic search, RAG Question Answering, metadata parsing, automatic classification against customizable departments, checksum duplication guards, and version-by-version side-by-side diff summaries.
 
-Designed with **Clean Architecture**, **SOLID Principles**, and rich glassmorphic aesthetics.
+Designed with **Clean Architecture**, **SOLID Principles**, and premium glassmorphic aesthetics.
 
 ---
 
 ## Technical Stack
 
-* **Backend**: FastAPI, SQLAlchemy (PostgreSQL / SQLite compatibility), Python
+* **Backend**: FastAPI, SQLAlchemy (SQLite compatibility), Python
 * **Frontend**: React.js, Tailwind CSS (v3 Class-based Dark Mode), Lucide Icons, Custom SVG Charts
-* **Vector DB**: Qdrant Client (supports In-Memory, File, or Remote Server modes) / FAISS Backup
-* **LLM Engine**: LangChain (Google Gemini API, OpenAI GPT, Ollama Local support) + resilient Mock engine
+* **Vector DB**: Qdrant client running persistent local on-disk storage (`qdrant_db/`)
+* **LLM Engine**: LangChain integration using live Google Gemini API (`gemini-flash-latest` model and `gemini-embedding-001` embeddings) + resilient Mock engine fallback
 * **Text Parsers**: PyMuPDF, pdfplumber, python-docx, python-pptx, pandas
 
 ---
@@ -24,7 +24,7 @@ DocumentSpace AI/
 │   ├── app/
 │   │   ├── api/             # API Endpoints (Auth, Docs, Search, QA, Dashboard)
 │   │   ├── core/            # System config, databases, JWT utilities, logging
-│   │   ├── models/          # SQLAlchemy schemas (User, Document, Version, Audit)
+│   │   ├── models/          # SQLAlchemy schemas (User, Document, Version, Audit, Department)
 │   │   ├── schemas/         # Pydantic validation structures
 │   │   └── services/        # Business logic services (RAG, LLM, Vector, Parser)
 │   ├── tests/               # Pytest integration tests
@@ -52,9 +52,8 @@ Seed accounts are automatically created in the database when the backend starts 
 
 | Role | Username | Password | Privileges |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin@enterprise.ai` | `admin123` | Upload, Category Update, Soft Delete, Permanent Purge, View Audit |
-| **Manager** | `manager@enterprise.ai` | `manager123` | Upload, Category Update, Soft Delete, Recycle Bin Access |
-| **Employee** | `employee@enterprise.ai` | `employee123` | Upload, Search, RAG Chat, Summaries, Compare Versions |
+| **Admin** | `admin@enterprise.ai` | `admin123` | Upload, Dynamic Department Editing, Category Update, Soft Delete, Permanent Purge, View Audit |
+| **User** | `user@enterprise.ai` | `user123` | Upload, Search, RAG Chat, Summaries, Compare Versions |
 
 ---
 
@@ -78,7 +77,8 @@ Seed accounts are automatically created in the database when the backend starts 
    ```bash
    pip install -r requirements.txt
    ```
-4. Start the FastAPI development server:
+4. Configure your `.env` file (e.g., set `GEMINI_API_KEY` for live capabilities).
+5. Start the FastAPI development server:
    ```bash
    uvicorn app.main:app --reload --port 8000
    ```
@@ -117,6 +117,6 @@ To launch the entire platform synchronized (Frontend on port 3000, Backend API o
 ## Core Feature Operations
 
 1. **Secure Ingestion**: Drag & drop files. Checks SHA-256 for exact match. Checks vector coordinate distance for near-duplicates.
-2. **Zero-shot Classification**: Identifies categories (HR, Finance, Legal, etc.) using LLM summary semantics.
+2. **Customizable Departments**: Admins can add or edit departments directly. Uploaded documents are automatically classified using live Gemini LLM semantic zero-shot inference against the dynamic list.
 3. **Structured Q&A (RAG)**: Retrieves Top-K context, compiles cited page numbers, and assesses confidence.
-4. **AI version differentials**: Uploading a document with an identical name registers a new version. Choose two versions in the history modal to view unified text diffs and AI changelogs.
+4. **AI Version Differentials**: Uploading a document with an identical name registers a new version. Choose two versions in the history modal to view unified text diffs and AI changelogs.
